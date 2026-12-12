@@ -29,9 +29,7 @@ fun SplitBillSheet(
     viewModel: SplitBillViewModel = viewModel(factory = SplitBillViewModel.Factory)
 ) {
     val amountText by viewModel.totalAmountText.collectAsStateWithLifecycle()
-    val selectedAccountId by viewModel.selectedAccountId.collectAsStateWithLifecycle()
     val selectedCategoryId by viewModel.selectedCategoryId.collectAsStateWithLifecycle()
-    val accounts by viewModel.accounts.collectAsStateWithLifecycle()
     val categories by viewModel.categories.collectAsStateWithLifecycle()
     val splitMode by viewModel.splitMode.collectAsStateWithLifecycle()
     val participants by viewModel.participants.collectAsStateWithLifecycle()
@@ -100,21 +98,8 @@ fun SplitBillSheet(
                     Spacer(modifier = Modifier.height(24.dp))
                 }
 
-                // Account & Category
+                // Category
                 item {
-                    BluffSectionHeader(title = "Account")
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        accounts.take(3).forEach { account ->
-                            BluffChip(
-                                text = account.name,
-                                selected = account.id == selectedAccountId,
-                                onClick = { viewModel.setAccountId(account.id) },
-                                modifier = Modifier.weight(1f)
-                            )
-                        }
-                    }
-                    Spacer(modifier = Modifier.height(16.dp))
-
                     BluffSectionHeader(title = "Category")
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         categories.take(3).forEach { cat ->

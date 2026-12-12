@@ -10,7 +10,6 @@ import java.util.UUID
 
 interface TransactionRepository {
     fun getAllTransactions(): Flow<List<Transaction>>
-    fun getTransactionsByAccount(accountId: String): Flow<List<Transaction>>
     fun getTransactionsByCategory(categoryId: String): Flow<List<Transaction>>
     fun getTransactionsByDateRange(startDate: LocalDate, endDate: LocalDate): Flow<List<Transaction>>
     fun getTransactionsByDate(date: LocalDate): Flow<List<Transaction>>
@@ -28,9 +27,6 @@ class TransactionRepositoryImpl(
 
     override fun getAllTransactions(): Flow<List<Transaction>> =
         db.transactionDao().getAllTransactions().map { it.map { e -> e.toModel() } }
-
-    override fun getTransactionsByAccount(accountId: String): Flow<List<Transaction>> =
-        db.transactionDao().getTransactionsByAccount(accountId).map { it.map { e -> e.toModel() } }
 
     override fun getTransactionsByCategory(categoryId: String): Flow<List<Transaction>> =
         db.transactionDao().getTransactionsByCategory(categoryId).map { it.map { e -> e.toModel() } }

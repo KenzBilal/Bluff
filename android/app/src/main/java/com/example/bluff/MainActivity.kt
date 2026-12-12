@@ -32,10 +32,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
-        val permissionsToRequest = mutableListOf(
-            Manifest.permission.RECEIVE_SMS,
-            Manifest.permission.READ_SMS
-        )
+        val permissionsToRequest = mutableListOf<String>()
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             permissionsToRequest.add(Manifest.permission.POST_NOTIFICATIONS)
@@ -51,7 +48,7 @@ class MainActivity : ComponentActivity() {
 
         lifecycleScope.launch {
             val container = AppContainer.instance
-            DefaultDataSeeder(container.categoryRepository, container.accountRepository).seedIfNeeded()
+            DefaultDataSeeder(container.categoryRepository).seedIfNeeded()
         }
 
         setContent {

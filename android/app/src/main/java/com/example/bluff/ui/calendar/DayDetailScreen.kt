@@ -103,21 +103,6 @@ fun DayDetailScreen(
                         onClick = { /* Could navigate to detail */ }
                     )
                 }
-                item { Spacer(modifier = Modifier.height(16.dp)) }
-            }
-
-            // Transfers
-            val transfers = transactionsForDay.filter { it.type == TransactionType.TRANSFER }
-            if (transfers.isNotEmpty()) {
-                item {
-                    SectionHeader("Transfers (${transfers.size})")
-                }
-                items(transfers) { transaction ->
-                    TransactionRow(
-                        transaction = transaction,
-                        onClick = { /* Could navigate to detail */ }
-                    )
-                }
             }
 
             // Empty state

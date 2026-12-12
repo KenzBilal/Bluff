@@ -36,9 +36,7 @@ class SettingsViewModel(
         viewModelScope.launch(Dispatchers.IO) {
             val db = AppContainer.instance.db
             db.transactionDao().deleteAll()
-            db.budgetDao().deleteAll()
-            db.goalDao().deleteAll()
-            db.recurringTransactionDao().deleteAll()
+            db.debtDao().deleteAll()
         }
     }
 

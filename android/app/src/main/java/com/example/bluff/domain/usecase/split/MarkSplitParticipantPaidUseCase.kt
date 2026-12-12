@@ -26,18 +26,9 @@ class MarkSplitParticipantPaidUseCase(
 
             val userId = UserPreferencesManager(context).getUserIdBlocking()
 
-            // Use defaultAccountId from settings, else first available account
-            val settings = db.appSettingsDao().getAppSettingsSync(userId)
-            val accounts = db.accountDao().getAllAccountsSync()
-            val receiveAccountId = settings?.defaultAccountId?.takeIf { id ->
-                accounts.any { it.id == id }
-            } ?: accounts.firstOrNull()?.id
-                ?: return Result.failure(Exception("No account found to receive money"))
-
             val incomeTx = Transaction(
                 id = UUID.randomUUID().toString(),
                 userId = userId,
-                accountId = receiveAccountId,
                 categoryId = null,
                 amountMinor = participant.amountMinor,
                 type = TransactionType.INCOME,

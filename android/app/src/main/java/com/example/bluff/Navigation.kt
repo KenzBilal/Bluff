@@ -59,22 +59,16 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.ui.NavDisplay
 import com.example.bluff.di.AppContainer
-import com.example.bluff.ui.accounts.AccountDetailScreen
-import com.example.bluff.ui.accounts.AccountsScreen
 import com.example.bluff.ui.addtransaction.AddTransactionSheet
 import com.example.bluff.ui.analytics.AnalyticsScreen
-import com.example.bluff.ui.budget.BudgetScreen
 import com.example.bluff.ui.calendar.CalendarScreen
 import com.example.bluff.ui.calendar.DayDetailScreen
 import com.example.bluff.ui.categories.CategoriesScreen
-import com.example.bluff.ui.cycles.CyclesScreen
-import com.example.bluff.ui.goals.GoalsScreen
 import com.example.bluff.ui.debt.DebtScreen
 import com.example.bluff.ui.debt.DebtDetailScreen
 import com.example.bluff.ui.home.HomeScreen
 import com.example.bluff.ui.more.MoreScreen
 import com.example.bluff.ui.onboarding.OnboardingScreen
-import com.example.bluff.ui.recurring.RecurringScreen
 import com.example.bluff.ui.settings.SettingsScreen
 import com.example.bluff.ui.transactions.TransactionDetailScreen
 import kotlinx.coroutines.flow.map
@@ -196,43 +190,12 @@ private fun BluffMainApp() {
                     }
                     entry<MoreKey> {
                         MoreScreen(
-                            onNavigateToAccounts = { backStack.add(AccountsKey) },
-                            onNavigateToBudgets = { backStack.add(BudgetsKey) },
-                            onNavigateToGoals = { backStack.add(GoalsKey) },
                             onNavigateToCategories = { backStack.add(CategoriesKey) },
-                            onNavigateToRecurring = { backStack.add(RecurringKey) },
-                            onNavigateToCycles = { backStack.add(CyclesKey) },
                             onNavigateToSettings = { backStack.add(SettingsKey) }
                         )
                     }
-                    entry<AccountsKey> {
-                        AccountsScreen(
-                            onBack = { backStack.removeLastOrNull() },
-                            onNavigateToAccountDetail = { accountId ->
-                                backStack.add(AccountDetailKey(accountId))
-                            }
-                        )
-                    }
-                    entry<AccountDetailKey> { key ->
-                        AccountDetailScreen(
-                            accountId = key.accountId,
-                            onBack = { backStack.removeLastOrNull() }
-                        )
-                    }
-                    entry<BudgetsKey> {
-                        BudgetScreen(onBack = { backStack.removeLastOrNull() })
-                    }
-                    entry<GoalsKey> {
-                        GoalsScreen(onBack = { backStack.removeLastOrNull() })
-                    }
                     entry<CategoriesKey> {
                         CategoriesScreen(onBack = { backStack.removeLastOrNull() })
-                    }
-                    entry<CyclesKey> {
-                        CyclesScreen(onBack = { backStack.removeLastOrNull() })
-                    }
-                    entry<RecurringKey> {
-                        RecurringScreen(onBack = { backStack.removeLastOrNull() })
                     }
                     entry<SettingsKey> {
                         SettingsScreen(onBack = { backStack.removeLastOrNull() })

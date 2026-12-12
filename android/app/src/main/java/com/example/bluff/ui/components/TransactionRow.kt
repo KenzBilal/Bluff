@@ -34,7 +34,6 @@ import com.example.bluff.theme.IncomeColor
 import com.example.bluff.theme.TextPrimary
 import com.example.bluff.theme.TextSecondary
 import com.example.bluff.theme.TextTertiary
-import com.example.bluff.theme.TransferColor
 import com.example.bluff.ui.util.toDisplayAmount
 import java.time.format.DateTimeFormatter
 
@@ -47,12 +46,10 @@ fun TransactionRow(
     val amountColor = when (transaction.type) {
         TransactionType.INCOME -> IncomeColor
         TransactionType.EXPENSE -> ExpenseColor
-        TransactionType.TRANSFER -> TransferColor
     }
     val prefix = when (transaction.type) {
         TransactionType.INCOME -> "+"
         TransactionType.EXPENSE -> "-"
-        TransactionType.TRANSFER -> "↔"
     }
 
     val iconBgColor = remember(transaction.categoryColor) {
@@ -130,13 +127,6 @@ fun TransactionRow(
                     fontWeight = FontWeight.Bold,
                     fontSize = 15.sp
                 )
-                if (transaction.accountName.isNotBlank()) {
-                    Text(
-                        text = transaction.accountName,
-                        color = TextTertiary,
-                        fontSize = 11.sp
-                    )
-                }
             }
         }
     }

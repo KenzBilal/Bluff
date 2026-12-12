@@ -76,8 +76,7 @@ class CalendarViewModel(
     private fun calculateDailySummary(transactions: List<Transaction>): DailySummary {
         val income = transactions.filter { it.type == TransactionType.INCOME }.sumOf { it.amountMinor }
         val expense = transactions.filter { it.type == TransactionType.EXPENSE }.sumOf { it.amountMinor }
-        val transfer = transactions.filter { it.type == TransactionType.TRANSFER }.sumOf { it.amountMinor }
-        return DailySummary(income = income, expense = expense, transfer = transfer)
+        return DailySummary(income = income, expense = expense)
     }
 
     fun getDaysWithTransactions(): Set<Int> {
@@ -88,8 +87,7 @@ class CalendarViewModel(
 
     data class DailySummary(
         val income: Long = 0L,
-        val expense: Long = 0L,
-        val transfer: Long = 0L
+        val expense: Long = 0L
     ) {
         val net: Long get() = income - expense
     }

@@ -29,24 +29,12 @@ private data class MoreNavItem(
 
 @Composable
 fun MoreScreen(
-    onNavigateToAccounts: () -> Unit,
-    onNavigateToBudgets: () -> Unit,
-    onNavigateToGoals: () -> Unit,
     onNavigateToCategories: () -> Unit,
-    onNavigateToRecurring: () -> Unit,
-    onNavigateToCycles: () -> Unit,
     onNavigateToSettings: () -> Unit
 ) {
     val groups = listOf(
-        "Finance" to listOf(
-            MoreNavItem("Accounts", "Wallets & cards", Icons.Default.AccountBalanceWallet, onNavigateToAccounts),
-            MoreNavItem("Budgets", "Spending limits", Icons.Default.PieChart, onNavigateToBudgets),
-            MoreNavItem("Goals", "Savings targets", Icons.Default.Flag, onNavigateToGoals)
-        ),
         "Manage" to listOf(
-            MoreNavItem("Categories", "Organise transactions", Icons.Default.Category, onNavigateToCategories),
-            MoreNavItem("Recurring", "Automated entries", Icons.Default.Repeat, onNavigateToRecurring),
-            MoreNavItem("Cycles", "Expense reminders", Icons.Default.Cached, onNavigateToCycles)
+            MoreNavItem("Categories", "Organise transactions", Icons.Default.Category, onNavigateToCategories)
         ),
         "App" to listOf(
             MoreNavItem("Settings", "Preferences & data", Icons.Default.Settings, onNavigateToSettings)

@@ -75,58 +75,6 @@ fun SettingsScreen(onBack: () -> Unit) {
             contentPadding = PaddingValues(bottom = 100.dp, top = 16.dp),
             verticalArrangement = Arrangement.spacedBy(24.dp)
         ) {
-            settings?.let { s ->
-                item {
-                    SettingsSection(title = "Notifications") {
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !notifGranted) {
-                            PermissionWarningCard {
-                                notifLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-                            }
-                        }
-                        
-                        SettingsSwitchRow(
-                            icon = Icons.Default.NotificationsActive,
-                            title = "Budget Alerts",
-                            subtitle = "Get notified when nearing limits",
-                            checked = s.notificationsBudget,
-                            onCheckedChange = { vm.updateSetting(s) { st -> st.copy(notificationsBudget = it) } }
-                        )
-                        HorizontalDivider(color = CardColor, modifier = Modifier.padding(horizontal = 16.dp))
-                        SettingsSwitchRow(
-                            icon = Icons.Default.Autorenew,
-                            title = "Recurring Transactions",
-                            subtitle = "Alerts for upcoming bills",
-                            checked = s.notificationsRecurring,
-                            onCheckedChange = { vm.updateSetting(s) { st -> st.copy(notificationsRecurring = it) } }
-                        )
-                        HorizontalDivider(color = CardColor, modifier = Modifier.padding(horizontal = 16.dp))
-                        SettingsSwitchRow(
-                            icon = Icons.Default.Flag,
-                            title = "Goal Progress",
-                            subtitle = "Milestone achievements",
-                            checked = s.notificationsGoals,
-                            onCheckedChange = { vm.updateSetting(s) { st -> st.copy(notificationsGoals = it) } }
-                        )
-                        HorizontalDivider(color = CardColor, modifier = Modifier.padding(horizontal = 16.dp))
-                        SettingsSwitchRow(
-                            icon = Icons.Default.Event,
-                            title = "Daily Reminder",
-                            subtitle = "Log your daily expenses",
-                            checked = s.notificationsDailyReminder,
-                            onCheckedChange = { vm.updateSetting(s) { st -> st.copy(notificationsDailyReminder = it) } }
-                        )
-                    }
-                }
-
-
-            } ?: run {
-                item {
-                    Box(modifier = Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) {
-                        CircularProgressIndicator(color = Primary)
-                    }
-                }
-            }
-
             // Updates
             item {
                 SettingsSection(title = "About & Updates") {

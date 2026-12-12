@@ -5,22 +5,19 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import com.example.bluff.data.preferences.UserPreferencesManager
+import com.example.bluff.data.repository.SplitBillRepository
 import com.example.bluff.di.AppContainer
-import com.example.bluff.domain.model.Account
-import com.example.bluff.domain.model.Category
 import com.example.bluff.domain.model.SplitBill
 import com.example.bluff.domain.model.SplitParticipant
 import com.example.bluff.domain.model.Transaction
 import com.example.bluff.domain.model.TransactionType
-import com.example.bluff.domain.usecase.account.GetAccountsUseCase
 import com.example.bluff.domain.usecase.category.GetCategoriesUseCase
 import com.example.bluff.domain.usecase.transaction.AddTransactionUseCase
-import com.example.bluff.data.repository.SplitBillRepository
-import com.example.bluff.data.preferences.UserPreferencesManager
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.time.LocalDate
@@ -37,24 +34,17 @@ data class EditableParticipant(
 )
 
 class SplitBillViewModel(
-    private val getAccountsUseCase: GetAccountsUseCase,
     private val getCategoriesUseCase: GetCategoriesUseCase,
     private val addTransactionUseCase: AddTransactionUseCase,
     private val splitBillRepository: SplitBillRepository,
     private val userPrefs: UserPreferencesManager
 ) : ViewModel() {
 
-    val accounts = getAccountsUseCase.getActive()
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
-
     val categories = getCategoriesUseCase.getExpenseCategories()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
     private val _totalAmountText = MutableStateFlow("")
     val totalAmountText: StateFlow<String> = _totalAmountText.asStateFlow()
-
-    private val _selectedAccountId = MutableStateFlow<String?>(null)
-    val selectedAccountId: StateFlow<String?> = _selectedAccountId.asStateFlow()
 
     private val _selectedCategoryId = MutableStateFlow<String?>(null)
     val selectedCategoryId: StateFlow<String?> = _selectedCategoryId.asStateFlow()
@@ -76,9 +66,8 @@ class SplitBillViewModel(
         recalculateEqualSplit(sanitized)
     }
 
-    fun setAccountId(id: String) { _selectedAccountId.value = id }
     fun setCategoryId(id: String) { _selectedCategoryId.value = id }
-    
+
     fun setSplitMode(mode: SplitMode) {
         _splitMode.value = mode
         if (mode == SplitMode.EQUAL) {
@@ -147,9 +136,8 @@ class SplitBillViewModel(
             try {
                 val totalMinor = _totalAmountText.value.toLongOrNull()?.times(100) ?: 0L
                 if (totalMinor <= 0) throw Exception("Enter a valid amount")
-                val accId = _selectedAccountId.value ?: throw Exception("Select an account")
                 val catId = _selectedCategoryId.value ?: throw Exception("Select a category")
-                
+
                 val parts = _participants.value
                 val sum = parts.sumOf { it.amountMinor }
                 if (sum != totalMinor) throw Exception("Participant amounts must equal total bill")
@@ -161,7 +149,6 @@ class SplitBillViewModel(
                 val expense = Transaction(
                     id = transactionId,
                     userId = userId,
-                    accountId = accId,
                     categoryId = catId,
                     amountMinor = totalMinor,
                     type = TransactionType.EXPENSE,
@@ -170,7 +157,7 @@ class SplitBillViewModel(
                     createdAt = System.currentTimeMillis(),
                     updatedAt = System.currentTimeMillis()
                 )
-                
+
                 val txResult = addTransactionUseCase(expense)
                 if (txResult.isFailure) throw Exception("Failed to save transaction")
 
@@ -186,14 +173,14 @@ class SplitBillViewModel(
                         isPaid = false
                     )
                 }
-                
+
                 val splitBill = SplitBill(
                     id = splitBillId,
                     transactionId = transactionId,
                     totalAmountMinor = totalMinor,
                     participants = splitParticipants
                 )
-                
+
                 val splitResult = splitBillRepository.saveSplitBill(splitBill)
                 if (splitResult.isFailure) throw Exception("Failed to save split details")
 
@@ -213,7 +200,6 @@ class SplitBillViewModel(
             initializer {
                 val container = AppContainer.instance
                 SplitBillViewModel(
-                    container.getAccountsUseCase,
                     container.getCategoriesUseCase,
                     container.addTransactionUseCase,
                     container.splitBillRepository,

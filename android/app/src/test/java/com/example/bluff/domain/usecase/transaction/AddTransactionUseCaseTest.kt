@@ -20,7 +20,6 @@ class AddTransactionUseCaseTest {
         lastInserted = null
         useCase = AddTransactionUseCase(object : TransactionRepository {
             override fun getAllTransactions() = flowOf(emptyList<Transaction>())
-            override fun getTransactionsByAccount(accountId: String) = flowOf(emptyList<Transaction>())
             override fun getTransactionsByCategory(categoryId: String) = flowOf(emptyList<Transaction>())
             override fun getTransactionsByDateRange(startDate: LocalDate, endDate: LocalDate) = flowOf(emptyList<Transaction>())
             override fun getTransactionsByDate(date: LocalDate) = flowOf(emptyList<Transaction>())
@@ -39,7 +38,7 @@ class AddTransactionUseCaseTest {
     fun `rejects zero amount`() = runTest {
         val tx = Transaction(
             id = "", userId = "", amountMinor = 0L,
-            type = TransactionType.EXPENSE, accountId = "acc1",
+            type = TransactionType.EXPENSE,
             transactionDate = LocalDate.now()
         )
         val result = useCase(tx)
@@ -50,7 +49,7 @@ class AddTransactionUseCaseTest {
     fun `rejects negative amount`() = runTest {
         val tx = Transaction(
             id = "", userId = "", amountMinor = -100L,
-            type = TransactionType.EXPENSE, accountId = "acc1",
+            type = TransactionType.EXPENSE,
             transactionDate = LocalDate.now()
         )
         val result = useCase(tx)
@@ -61,7 +60,7 @@ class AddTransactionUseCaseTest {
     fun `accepts valid transaction`() = runTest {
         val tx = Transaction(
             id = "", userId = "", amountMinor = 5000L,
-            type = TransactionType.EXPENSE, accountId = "acc1",
+            type = TransactionType.EXPENSE,
             transactionDate = LocalDate.now()
         )
         val result = useCase(tx)

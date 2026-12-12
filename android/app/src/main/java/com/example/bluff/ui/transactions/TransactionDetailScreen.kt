@@ -190,12 +190,10 @@ fun TransactionDetailScreen(
                             val amtColor = when (tx.type) {
                                 TransactionType.EXPENSE -> ExpenseColor
                                 TransactionType.INCOME -> IncomeColor
-                                TransactionType.TRANSFER -> TransferColor
                             }
                             val prefix = when (tx.type) {
                                 TransactionType.EXPENSE -> "-"
                                 TransactionType.INCOME -> "+"
-                                TransactionType.TRANSFER -> ""
                             }
                             Text(
                                 text = "$prefix${tx.amountMinor.toDisplayAmount()}",
@@ -234,15 +232,10 @@ fun TransactionDetailScreen(
                             val fmt = DateTimeFormatter.ofPattern("EEEE, d MMMM yyyy", Locale.getDefault())
                             DetailRow("Date", tx.transactionDate.format(fmt))
                             HorizontalDivider(color = DividerColor.copy(alpha = 0.5f), modifier = Modifier.padding(vertical = 8.dp))
-                            val defaultCat = if (tx.type == TransactionType.TRANSFER) "Transfer" else "Uncategorized"
-                            DetailRow("Category", tx.categoryName ?: tx.note ?: defaultCat)
+                            DetailRow("Category", tx.categoryName ?: tx.note ?: "Uncategorized")
                             if (!tx.note.isNullOrBlank()) {
                                 HorizontalDivider(color = DividerColor.copy(alpha = 0.5f), modifier = Modifier.padding(vertical = 8.dp))
                                 DetailRow("Note", tx.note)
-                            }
-                            if (!tx.accountName.isNullOrBlank()) {
-                                HorizontalDivider(color = DividerColor.copy(alpha = 0.5f), modifier = Modifier.padding(vertical = 8.dp))
-                                DetailRow("Account", tx.accountName)
                             }
                             if (splitBill != null) {
                                 HorizontalDivider(color = DividerColor.copy(alpha = 0.5f), modifier = Modifier.padding(vertical = 8.dp))

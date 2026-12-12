@@ -25,10 +25,6 @@ interface TransactionDao {
     fun getTransactionsByDateRange(startDate: String, endDate: String): Flow<List<TransactionWithDetails>>
 
     @Transaction
-    @Query("SELECT * FROM transactions WHERE accountId = :accountId OR toAccountId = :accountId ORDER BY transactionDate DESC")
-    fun getTransactionsByAccount(accountId: String): Flow<List<TransactionWithDetails>>
-
-    @Transaction
     @Query("SELECT * FROM transactions WHERE categoryId = :categoryId ORDER BY transactionDate DESC")
     fun getTransactionsByCategory(categoryId: String): Flow<List<TransactionWithDetails>>
 
